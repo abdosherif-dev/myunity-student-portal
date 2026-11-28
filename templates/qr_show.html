@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block hero %}
+<h1 class="page">QR attendance</h1>
+<p class="sub">{{ course.name }}</p>
+{% endblock %}
+{% block content %}
+<div class="panel" style="text-align:center">
+  <div id="qr" style="display:inline-block;padding:14px;background:#fff"></div>
+  <p class="small">Students scan it, or open Attendance and use "Check in with code".</p>
+  <h2 style="font-size:44px;letter-spacing:8px;color:#a31232">{{ s.code }}</h2>
+  <p class="small">Valid for {{ s.minutes }} minutes (about {{ (left // 60) }} min left)</p>
+  <p class="small">{{ link }}</p>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+if (window.QRCode) { new QRCode(document.getElementById("qr"), {text: "{{ link }}", width: 220, height: 220}); }
+else { document.getElementById("qr").innerText = "QR library not loaded (check internet). Use the code below."; }
+</script>
+<p><a class="btn gray" href="{{ url_for('att_course', cid=course.id) }}">Back</a></p>
+{% endblock %}

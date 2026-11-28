@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block hero %}
+<h1 class="page">{{ me['name'] }}</h1>
+<p class="sub">{{ me['role']|capitalize }}</p>
+{% endblock %}
+{% block content %}
+<div class="panel">
+  <h3 class="sec">My info</h3>
+  <p><b>Email:</b> {{ me['email'] }}</p>
+  {% if me['role'] == 'student' %}
+  <p><b>Level:</b> {{ me['level'] or 'Not set yet' }}</p>
+  <p><b>Overall attendance:</b> {{ att }}</p>
+  {% endif %}
+</div>
+<div class="panel" style="margin-top:20px">
+  <h3 class="sec">{% if me['role'] == 'student' %}My courses{% else %}Courses{% endif %}</h3>
+  {% if fallback %}<p class="small l">Student Affairs has not assigned your courses yet.</p>{% endif %}
+  {% for c in courses %}
+  <a class="row" href="{{ url_for('course_hub', cid=c.id) }}"><span class="code">{{ c.code }}</span><strong>{{ c.name }}</strong><span class="small">{{ c.doctor }}</span></a>
+  {% endfor %}
+</div>
+<p><a class="btn gray" href="{{ url_for('logout') }}">Sign out</a></p>
+{% endblock %}

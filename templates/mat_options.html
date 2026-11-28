@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block hero %}
+<h1 class="page">{{ course.name }}</h1>
+<p class="sub">{{ course.code }} - {{ course.doctor }}</p>
+{% endblock %}
+{% block content %}
+
+<div class="grid">
+  <a class="tile" href="{{ url_for('mat_sections', cid=course.id) }}">Section</a>
+  <a class="tile" href="{{ url_for('mat_lecture_list', cid=course.id) }}">Lecture</a>
+</div>
+{% if session['role'] == 'ta' %}
+<a class="btn" href="{{ url_for('mat_upload', cid=course.id) }}">Upload a file</a>
+{% endif %}
+<a class="btn gray" href="{{ url_for('materials') }}">Back</a>
+{% endblock %}

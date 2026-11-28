@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block hero %}
+<h1 class="page">{{ course.name }}</h1>
+<p class="sub">Choose your section (TA name)</p>
+{% endblock %}
+{% block content %}
+
+<div class="grid">
+{% for t in tas %}
+  <a class="tile" href="{{ url_for('mat_section_list', cid=course.id, ta=t) }}">TA {{ t }}</a>
+{% endfor %}
+</div>
+<a class="btn gray" href="{{ url_for('mat_options', cid=course.id) }}">Back</a>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block hero %}
+<h1 class="page">Schedule</h1>
+<p class="sub">Your weekly lectures and sections</p>
+{% endblock %}
+{% block content %}
+<div class="panel">
+{% for d in days %}{% if by_day[d] %}
+<h3 class="sec" style="margin-top:14px">{{ d }}</h3>
+{% for r in by_day[d] %}
+<div class="item">
+  <span class="date">{{ r.start }} - {{ r.end }}</span>
+  <strong>{{ r.course }}</strong> <span class="tag">{{ r.kind }}</span>
+  <p>{{ r.place }}</p>
+  {% if session['role'] == 'ta' %}
+  <form method="post" style="max-width:none"><input type="hidden" name="action" value="delete"><input type="hidden" name="sid" value="{{ r.id }}">
+  <button type="submit" style="width:auto;margin:6px 0 0;padding:4px 12px;background:#888;font-size:13px">Remove</button></form>
+  {% endif %}
+</div>
+{% endfor %}
+{% endif %}{% endfor %}
+</div>
+{% if session['role'] == 'ta' %}
+<div class="panel" style="margin-top:20px">
+  <h3 class="sec">Add a slot</h3>
+  <form method="post">
+    <label>Course</label>
+    <select name="cid">{% for c in courses %}<option value="{{ c.id }}">{{ c.name }}</option>{% endfor %}</select>
+    <label>Type</label>
+    <select name="kind"><option value="lecture">Lecture</option><option value="section">Section</option></select>
+    <label>Day</label>
+    <select name="day">{% for d in days %}<option>{{ d }}</option>{% endfor %}</select>
+    <label>From</label><input type="time" name="start" required>
+    <label>To</label><input type="time" name="end" required>
+    <label>Place</label><input name="place" placeholder="Hall A">
+    <button type="submit">Add</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

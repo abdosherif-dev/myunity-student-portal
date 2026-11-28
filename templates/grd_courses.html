@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block hero %}
+<h1 class="page">Grades</h1>
+<p class="sub">Select a course</p>
+{% endblock %}
+{% block content %}
+
+{% for c in courses %}
+<a class="row" href="{{ url_for('grd_course', cid=c.id) }}">
+  <span class="code">{{ c.code }}</span>
+  <strong>{{ c.name }}</strong>
+  <span class="small">{{ c.doctor }}</span>
+</a>
+{% endfor %}
+<a class="btn" href="{{ url_for('home') }}">Back</a>
+{% endblock %}

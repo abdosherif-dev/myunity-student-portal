@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block hero %}
+<h1 class="page">{{ course.name }}</h1>
+<p class="sub">{{ course.code }} - {{ course.doctor }}</p>
+{% endblock %}
+{% block content %}
+<div class="grid">
+  <a class="tile" href="{{ url_for('course_lecture', cid=course.id) }}">Lecture</a>
+  <a class="tile" href="{{ url_for('course_tas', cid=course.id) }}">Section</a>
+  <a class="tile" href="{{ url_for('grd_course', cid=course.id) }}">Grades</a>
+  <a class="tile" href="{{ url_for('att_course', cid=course.id) }}">Attendance</a>
+</div>
+{% if session['role'] == 'ta' %}
+<h3 class="sec" style="margin-top:24px">TA tools</h3>
+<a class="btn" href="{{ url_for('ann_new', cid=course.id) }}">Post an announcement</a>
+<a class="btn" href="{{ url_for('mat_upload', cid=course.id) }}">Upload material</a>
+<a class="btn" href="{{ url_for('asg_new', cid=course.id) }}">Create assignment</a>
+{% endif %}
+<p><a class="btn gray" href="{{ url_for('my_courses') }}">Back</a></p>
+{% endblock %}

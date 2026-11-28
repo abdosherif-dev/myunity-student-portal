@@ -1,0 +1,20 @@
+{% extends "base_auth.html" %}
+{% block content %}
+<h2>Create account</h2>
+<form method="post">
+  <label>Full name</label>
+  <input type="text" name="name" required>
+  <label>Email</label>
+  <input type="email" name="email" required>
+  <label>Password</label>
+  <input type="password" name="password" minlength="6" required>
+  <label>I am a</label>
+  <select name="role">
+    <option value="student">Student</option>
+    <option value="ta">Teaching Assistant</option>
+    <option value="affairs">Student Affairs</option>
+  </select>
+  <button type="submit">Register</button>
+</form>
+<p class="small">Already have an account? <a href="{{ url_for('login') }}">Login</a></p>
+{% endblock %}

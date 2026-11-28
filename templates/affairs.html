@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block hero %}
+<h1 class="page">Student Affairs</h1>
+<p class="sub">Assign level and courses to students</p>
+{% endblock %}
+{% block content %}
+<div class="panel">
+  <h3 class="sec">Assign courses</h3>
+  <form method="post">
+    <label>Student email</label><input type="email" name="email" required>
+    <label>Level</label>
+    <select name="level"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+    <label>Courses</label>
+    {% for c in courses %}<div class="item"><label style="margin:0"><input type="checkbox" name="course" value="{{ c.id }}" style="width:auto"> {{ c.name }} ({{ c.code }})</label></div>{% endfor %}
+    <button type="submit">Save</button>
+  </form>
+</div>
+<div class="panel" style="margin-top:20px">
+  <h3 class="sec">Students</h3>
+  {% for s in students %}
+  <div class="item"><strong>{{ s.name }}</strong> <span class="small l">{{ s.email }} - level {{ s.level }}</span><p>{{ s.courses }}</p></div>
+  {% else %}<p class="small">No students yet.</p>{% endfor %}
+</div>
+{% endblock %}

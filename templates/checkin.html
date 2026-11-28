@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block hero %}
+<h1 class="page">Check in</h1>
+<p class="sub">Type the 6-digit code shown by your TA</p>
+{% endblock %}
+{% block content %}
+<form method="post">
+  <label>Code</label>
+  <input name="code" inputmode="numeric" maxlength="6" required>
+  <button type="submit">Check in</button>
+</form>
+{% endblock %}
